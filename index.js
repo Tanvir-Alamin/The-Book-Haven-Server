@@ -2,10 +2,10 @@ const express = require("express");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const app = express();
+require("dotenv").config();
 const port = process.env.PORT || 3000;
 
-const uri =
-  "mongodb+srv://SimpleDB:vq7xMAiVzgWYEvlJ@tanvircluster.9cveqw4.mongodb.net/?appName=TanvirCluster";
+const uri = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@tanvircluster.9cveqw4.mongodb.net/?appName=TanvirCluster`;
 
 const client = new MongoClient(uri, {
   serverApi: {
@@ -23,7 +23,7 @@ app.get("/", (req, res) => {
 
 async function run() {
   try {
-    await client.connect();
+    // await client.connect();
 
     const theBookHaven = client.db("TheBookHaven");
     const booksInfo = theBookHaven.collection("BooksInfo");
@@ -61,7 +61,7 @@ async function run() {
       res.send(result);
     });
 
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log(
       "Pinged your deployment. You successfully connected to MongoDB!",
     );
